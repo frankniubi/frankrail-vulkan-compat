@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ai.frankrail.vulkancompat.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "ai.frankrail.vulkancompat.FrankRailVulkanMixinPlugin",
+  "client": [
+    "vulkanmod.GlFramebufferAccessor",
+    "vulkanmod.GlStateManagerBlitMixin",
+    "vulkanmod.VFrustumInvoker",
+    "vulkanmod.VulkanFrustumMixin",
+    "vulkanmod.VulkanWorldRendererFrustumMixin",
+    "mtr.GlStateTrackerMixin",
+    "mtr.VertexBufferMixin",
+    "mtr.VertexArrayMixin",
+    "mtr.RawMeshMixin",
+    "mtr.ShaderManagerMixin",
+    "mtr.BatchManagerMixin",
+    "mtr.RenderCallMixin",
+    "mtr.VertexAttributeStateMixin",
+    "jcm.JcmGraphicsTextureMixin",
+    "slideshow.AnimatedTextureProviderMixin",
+    "slideshow.StaticTextureProviderMixin",
+    "voxelmap.VoxelMapOpenGLMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

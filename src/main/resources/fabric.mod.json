@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "frankrail-vulkan-compat",
+  "version": "${version}",
+  "name": "FrankRail Vulkan Compat",
+  "description": "Native VulkanMod 1.20.1 backend for MTR OptimizedRenderer + compatibility shims for JCM, Slideshow Pro, and VoxelMap.",
+  "authors": ["FrankRail"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ai.frankrail.vulkancompat.FrankRailVulkanCompatClient"
+    ]
+  },
+  "mixins": [
+    "frankrail-vulkan-compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  }
+}

@@ -1,0 +1,29 @@
+# Gradle / Fabric Loom / Java outputs
+.gradle/
+build/
+run/
+out/
+*.class
+
+# Local Vulkan benchmark harness & third-party compileOnly jars
+bench-vk/
+libs/
+
+# Binaries, profiles, logs & screenshots (keep gradle wrapper jar)
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.jfr
+*.log
+*.png
+*.jpg
+*.tmp
+*.zip
+
+# IDE, Python & OS
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

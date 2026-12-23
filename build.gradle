@@ -1,0 +1,50 @@
+plugins {
+	id "fabric-loom" version "1.9-SNAPSHOT"
+}
+
+version = "0.1.1"
+group = "ai.frankrail"
+base { archivesName = "frankrail-vulkan-compat" }
+
+final String fabricApiVersion = "0.92.0+1.20.1"
+final File vulkanModJar = file("libs/VulkanMod_1.20.1-0.5.2.jar")
+final File mtrJar = file("C:/Users/frankniubi/Downloads/newmc/.minecraft/mods/MTR-fabric-4.0.5+1.20.1-frankrail-20261211.jar")
+final File jcmJar = file("C:/Users/frankniubi/Downloads/newmc/.minecraft/mods/JCM-fabric-2.2.3+1.20.1.jar")
+final File slideshowJar = file("C:/Users/frankniubi/Downloads/newmc/.minecraft/mods/slideshow_pro-fabric-1.20.1-1.1.0.jar")
+final File voxelmapJar = file("C:/Users/frankniubi/Downloads/newmc/.minecraft/mods/voxelmap-1.20.1-1.12.13.jar")
+
+loom {
+	mixin { defaultRefmapName = "frankrail-vulkan-compat.refmap.json" }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:1.20.1"
+	mappings "net.fabricmc:yarn:1.20.1+build.10:v2"
+	modImplementation "net.fabricmc:fabric-loader:0.19.5"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+
+	modCompileOnly files(vulkanModJar)
+	compileOnly files("libs/lwjgl-vulkan-3.3.2.jar")
+	modCompileOnly files(mtrJar)
+	modCompileOnly files(jcmJar)
+	modCompileOnly files(slideshowJar)
+	modCompileOnly files(voxelmapJar)
+
+	compileOnly "com.google.code.findbugs:jsr305:3.0.2"
+	compileOnly "org.jetbrains:annotations:24.0.0"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+	options.encoding = "UTF-8"
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") { expand "version": project.version }
+}
